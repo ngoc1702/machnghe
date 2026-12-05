@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------ */
+@layer base {
+  html {
+    @apply scroll-smooth;
+    scroll-padding-top: 5rem; /* bù chiều cao header sticky */
+  }
+
+  body {
+    @apply bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    font-synthesis: none; /* không để trình duyệt tự làm đậm/nghiêng giả */
+    font-feature-settings: 'kern', 'liga';
+  }
+
+  /* Mọi heading mặc định dùng serif của design, không phụ thuộc class */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-headline;
+    font-kerning: normal;
+  }
+
+  /* Chữ in hoa tiếng Việt có nhiều dấu: nới dòng để dấu không dính nhau */
+  .uppercase {
+    line-height: 1.35;
+  }
+
+  /* Đảm bảo thuộc tính hidden luôn thắng các class display (flex, grid...) */
+  [hidden] {
+    display: none !important;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-light-primary;
+  }
+
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: middle;
+    direction: ltr;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Components (tái sử dụng thay cho chuỗi class lặp lại)
+------------------------------------------------------------------ */
+@layer components {
+  /* Layout */
+  .container-page {
+    @apply max-w-7xl mx-auto px-gutter-md md:px-page-margin;
+  }
+  .section {
+    @apply border-b border-light-outline-variant;
+  }
+  .section-inner {
+    @apply container-page py-12 lg:py-section;
+  }
+  .section--lowest {
+    @apply bg-light-surface-container-lowest;
+  }
+  .section--surface {
+    @apply bg-light-surface;
+  }
+
+  /* Section heading */
+  .section-header {
+    @apply flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl pb-gutter-md border-b border-light-outline-variant;
+  }
+  .eyebrow {
+    @apply font-label text-label-sm text-light-secondary uppercase tracking-wider;
+  }
+  .section-title {
+    @apply font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance;
+  }
+  .section-lead {
+    @apply font-body text-body-md text-light-on-surface-variant max-w-md text-pretty;
+  }
+  .block-title {
+    @apply font-headline text-headline-md-mobile md:text-headline-md text-light-primary mb-gutter-lg;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-none font-label text-label-lg
+      transition-colors duration-state-change ease-state-change disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-light-primary text-light-on-primary hover:bg-light-primary-container;
+  }
+  .btn-secondary {
+    @apply btn bg-light-secondary text-light-on-secondary hover:bg-light-primary;
+  }
+  .btn-outline {
+    @apply btn bg-light-surface-container-lowest text-light-primary border border-light-primary hover:bg-light-surface-container-low;
+  }
+  .btn-sm {
+    @apply px-gutter-md py-2.5;
+  }
+  .btn-icon {
+    @apply material-symbols-outlined text-[18px];
+  }
+  .link {
+    @apply font-label text-label-sm text-light-primary hover:text-light-secondary transition-colors duration-state-change;
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 border-b-2 border-transparent transition-colors duration-state-change;
+  }
+  .nav-link.is-active {
+    @apply text-light-secondary border-light-secondary;
+  }
+  .mobile-nav-link {
+    @apply font-label text-label-lg text-light-on-surface-variant py-2 border-b border-light-outline-variant last:border-b-0;
+  }
+  .mobile-nav-link.is-active {
+    @apply text-light-secondary;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-light-surface-container-lowest border border-light-outline-variant rounded-none flex flex-col h-full;
+  }
+  .card-media {
+    @apply w-full overflow-hidden bg-light-surface-container;
+  }
+  .card-media > img {
+    @apply w-full h-full object-cover;
+  }
+  .card-body {
+    @apply p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md;
+  }
+  .card-title {
+    @apply font-title text-title-md-mobile md:text-title-md text-light-on-surface uppercase tracking-wide text-balance;
+  }
+  .card-text {
+    @apply font-body text-body-md text-light-on-surface-variant text-pretty;
+  }
+  .card-footer {
+    @apply pt-gutter-md border-t border-light-outline-variant flex items-center justify-between text-light-on-surface-variant;
+  }
+  .meta {
+    @apply font-mono text-mono-sm tabular-nums;
+  }
+  .author {
+    @apply flex items-center gap-gutter-sm;
+  }
+  .author > img {
+    @apply w-8 h-8 rounded-full object-cover border border-light-outline-variant;
+  }
+  .author-name {
+    @apply font-label text-label-sm text-light-on-surface;
+  }
+
+  /* Forms */
+  .form-field {
+    @apply flex flex-col gap-gutter-xs;
+  }
+  .form-label {
+    @apply font-label text-label-sm text-light-on-surface-variant;
+  }
+  .form-control {
+    @apply w-full px-gutter-md py-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-none
+      font-body text-body-md text-light-on-surface placeholder:text-light-outline
+      focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary
+      transition-colors duration-state-change;
+  }
+  .form-control[aria-invalid='true'] {
+    @apply border-light-error ring-1 ring-light-error;
+  }
+  .form-error {
+    @apply font-label text-label-sm text-light-error;
+  }
+  .form-success {
+    @apply font-label text-label-lg text-light-secondary;
+  }
+
+  /* Bullet list dùng trong Cuộc thi */
+  .dot-list {
+    @apply flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant;
+  }
+  .dot-list > li {
+    @apply relative pl-gutter-md;
+  }
+  .dot-list > li::before {
+    content: '';
+    @apply absolute left-0 top-[9px] w-1.5 h-1.5 bg-light-secondary;
+  }
+}
